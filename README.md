@@ -40,6 +40,14 @@ The route is in `routes/web.php`. It calls the `Airbox` facade from
 
 Customers' replies come to `/airbox/webhook`. On the Webhook page of your Airbox account set `https://<your-host>/airbox/webhook`, then copy the signing secret into `AIRBOX_WEBHOOK_SECRET` in `.env`. The package registers the route itself and fires a `MessageReceived` event. `app/Listeners/ReplyToCustomer.php` listens for it and replies.
 
+On your computer, with no public address: run `php artisan serve`, then in another terminal:
+
+```bash
+npx -y @airboxhq/cli webhooks listen --forward-to http://localhost:8000/airbox/webhook
+```
+
+It forwards your workspace's test events, signed as Airbox signs them, and saves the listen secret as `AIRBOX_WEBHOOK_SECRET` in `.env`.
+
 ## Docs
 
 The [docs](https://airboxhq.dev/docs) cover every call, and [llms-full.txt](https://airboxhq.dev/llms-full.txt) gives a coding agent the whole API in one file.
